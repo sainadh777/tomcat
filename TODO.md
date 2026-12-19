@@ -858,7 +858,7 @@ These are bugs, correctness issues, or missing functionality that may affect pro
 | 79.1 | `TestHttp2Section_4_1.java:32` | Tests for over-sized frames missing | Add tests that send frames exceeding `MAX_FRAME_SIZE` and verify GOAWAY/RST_STREAM. | 1-2 days | Medium |
 | 79.3 | `TestHttp2Section_3_2.java:33` | Initial request body size tests missing | Add tests with various body sizes (0, small, large, exceeding initial window). | 1-2 days | Medium |
 | 79.4 | `TestHttp2Section_6_9.java:67` | Flow control window change accounting tests missing | Add tests that verify window size updates are always accounted for, even for ignored frames. | 1-2 days | Medium |
-| 79.5 | `TestHttp2Section_6_8.java:157` | PUSH_PROMISE header/window processing tests missing | Add tests for PUSH_PROMISE frames that verify headers and window size are processed even when stream is ignored. | 1-2 days | Medium |
+| 79.5 | `TestHttp2Section_6_8.java:247` | Window size processing tests for ignored streams missing | Add tests that verify DATA frames on streams ignored after GOAWAY still count towards the connection flow-control window. | 0.5-1 day | Medium |
 | 79.6 | `TestHttp2Section_5_1.java:52` | Reserved local state tests missing | Add tests for sending frames when local state is RESERVED. | 0.5-1 day | Low |
 | 79.7 | `TestHttp2Section_5_1.java:53` | Reserved remote state tests missing | Add tests for sending frames when remote state is RESERVED. | 0.5-1 day | Low |
 | 79.8 | `TestHttp2Section_5_1.java:112` | Invalid frame tests for remaining states missing | Add invalid frame tests for HALF_CLOSED_LOCAL, HALF_CLOSED_REMOTE, and CLOSED states. | 1-2 days | Medium |
