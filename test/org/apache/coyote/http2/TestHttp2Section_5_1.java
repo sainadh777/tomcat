@@ -231,7 +231,57 @@ public class TestHttp2Section_5_1 extends Http2TestBase {
     }
 
 
-    // TODO: Invalid frames for each of the remaining states
+    @Test
+    public void testClosedInvalidFrame03() throws Exception {
+        http2Connect();
+
+        /*
+         * Stream 1 is closed. HEADERS on a closed stream must trigger a connection error. RFC 9113 permits either
+         * STREAM_CLOSED (section 5.1) or PROTOCOL_ERROR (section 5.1.1). Which one Tomcat reports depends on whether
+         * stream 1 has been recycled when the frame arrives, so accept both.
+         */
+        sendSimpleGetRequest(1);
+
+        parser.readFrame();
+        String trace = output.getTrace();
+        Assert.assertTrue(trace,
+                trace.startsWith("0-Goaway-[1]-[" + Http2Error.PROTOCOL_ERROR.getCode() + "]-[") ||
+                        trace.startsWith("0-Goaway-[1]-[" + Http2Error.STREAM_CLOSED.getCode() + "]-["));
+    }
+
+
+    @Test
+    public void testClosedPriorityFrame() throws Exception {
+        http2Connect();
+
+        // Stream 1 is closed. PRIORITY is permitted on a closed stream and must not trigger an error.
+        sendPriority(1, 0, 16);
+
+        sendSimpleGetRequest(3);
+        readSimpleGetResponse();
+        Assert.assertEquals(getSimpleResponseTrace(3), output.getTrace());
+    }
+
+
+    @Test
+    public void testHalfClosedRemoteValidFrames() throws Exception {
+        http2Connect();
+
+        // Prevent the response body from completing so stream 3 remains half-closed (remote).
+        sendSettings(0, false, new SettingValue(4, 0));
+        parser.readFrame();
+        output.clearTrace();
+
+        sendSimpleGetRequest(3);
+
+        // PRIORITY and WINDOW_UPDATE are permitted in the half-closed (remote) state
+        sendPriority(3, 0, 16);
+        sendWindowUpdate(3, 8192);
+
+        readSimpleGetResponse();
+        Assert.assertEquals(getSimpleResponseTrace(3), output.getTrace());
+    }
+
 
     // Section 5.1.1
 

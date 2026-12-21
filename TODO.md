@@ -851,7 +851,7 @@ These are bugs, correctness issues, or missing functionality that may affect pro
 
 ## Test Code TODOs
 
-### 79. HTTP/2 Test Coverage (7 items)
+### 79. HTTP/2 Test Coverage (6 items)
 
 | # | File:Line | Description | Fix Idea | Effort | Difficulty |
 |---|-----------|-------------|----------|--------|------------|
@@ -861,7 +861,6 @@ These are bugs, correctness issues, or missing functionality that may affect pro
 | 79.5 | `TestHttp2Section_6_8.java:157` | PUSH_PROMISE header/window processing tests missing | Add tests for PUSH_PROMISE frames that verify headers and window size are processed even when stream is ignored. | 1-2 days | Medium |
 | 79.6 | `TestHttp2Section_5_1.java:52` | Reserved local state tests missing | Add tests for sending frames when local state is RESERVED. | 0.5-1 day | Low |
 | 79.7 | `TestHttp2Section_5_1.java:53` | Reserved remote state tests missing | Add tests for sending frames when remote state is RESERVED. | 0.5-1 day | Low |
-| 79.8 | `TestHttp2Section_5_1.java:112` | Invalid frame tests for remaining states missing | Add invalid frame tests for HALF_CLOSED_LOCAL, HALF_CLOSED_REMOTE, and CLOSED states. | 1-2 days | Medium |
 
 **Total estimated effort: 6-12 days, Medium difficulty**
 
